@@ -1,0 +1,20 @@
+class Solution:
+    def sortedArrayToBST(self, nums):
+
+        def buildTree(left, right):
+
+            if left > right:
+                return None
+
+            mid = (left + right) // 2
+
+            root = TreeNode(nums[mid])
+
+            root.left = buildTree(left, mid - 1)
+            root.right = buildTree(mid + 1, right)
+
+            return root
+
+        return buildTree(0, len(nums) - 1)
+
+       
